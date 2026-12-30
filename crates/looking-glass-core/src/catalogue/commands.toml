@@ -237,3 +237,24 @@ bgp_route_v6 = "show bgp {target}"
 bgp_route_asn = "show bgp regexp {asn}"
 bgp_route_asn_v6 = "show bgp ipv6 regexp {asn}"
 bgp_summary = "show bgp summary"
+
+
+# OcNOS Service Provider. Deliberately offers only single-prefix BGP lookups:
+# no BGP summary, MPLS/LSP or LDP commands are exposed by this profile.
+[ocnos_sp]
+display_name = "OcNOS SP"
+disable_paging = "terminal length 0"
+prompt = '[\w\.\-]+[>#]'
+# OcNOS SP uses an explicit address-family keyword for ICMP probes.
+# Use a finite probe count so the SSH command returns instead of running
+# continuously. OcNOS SP supports the explicit count keyword for both families.
+ping_v4 = "ping ip {target} count 10"
+ping_v6 = "ping ipv6 {target} count 10"
+ping_source_v4 = "ping ip {target} count 10 source-ip {source}"
+ping_source_v6 = "ping ipv6 {target} count 10 source-ip {source}"
+traceroute_v4 = "traceroute ip {target}"
+traceroute_v6 = "traceroute ipv6 {target}"
+bgp_route_ip_v4 = "show ip bg {target}"
+bgp_route_ip_v6 = "show ip bg {target}"
+bgp_route_v4 = "show ip bg {network}/{prefix_len}"
+bgp_route_v6 = "show ip bg {network}/{prefix_len}"
